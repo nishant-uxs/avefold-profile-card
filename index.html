@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nishant Agarwal | Web3 Blockchain Developer Intern</title>
+  <style>
+    * { box-sizing: border-box }
+    :root {
+      color-scheme: light;
+      --bg: #eaf2ef;
+      --card: #fff;
+      --text: #162f32;
+      --muted: #536b70;
+      --line: #dfe9e6;
+      --chip: #f2f7f5;
+      --sky: #a9dfd9;
+      --horizon: #fff0c7;
+      --far: #80bfaf;
+      --mid: #42968a;
+      --near: #17635f;
+      --sun: #ffca65;
+    }
+    :root.dark {
+      color-scheme: dark;
+      --bg: #0b171e;
+      --card: #152730;
+      --text: #f4fbfc;
+      --muted: #b4c9ce;
+      --line: #31454d;
+      --chip: #203942;
+      --sky: #172953;
+      --horizon: #9585bb;
+      --far: #52588b;
+      --mid: #323f69;
+      --near: #172944;
+      --sun: #fff2d0;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      font-family: system-ui, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle, var(--line) 1px, transparent 1.2px) center / 22px 22px, var(--bg);
+    }
+    main {
+      position: relative;
+      width: min(100%, 27rem);
+      min-width: 0;
+      text-align: center;
+      border-radius: 1.65rem;
+      background: var(--card);
+      box-shadow: 0 24px 60px #082f351c, 0 4px 10px #082f3509;
+      padding-bottom: 2.25rem;
+      overflow: hidden;
+    }
+    .cover { display: block; width: 100%; height: clamp(9rem, 38vw, 11rem) }
+    button[aria-pressed] {
+      position: absolute;
+      right: 1rem;
+      top: 1rem;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 2px 8px #102e361a;
+    }
+    button:hover { transform: scale(1.06) }
+    button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px }
+    .night, .dark .day { display: none }
+    .dark .night { display: inline }
+    .avatar {
+      display: block;
+      width: 8rem;
+      max-width: 65%;
+      margin: -4rem auto 0;
+      position: relative;
+      border-radius: 50%;
+      border: 6px solid var(--card);
+      background: #ffdda4;
+    }
+    h1 { margin: .75rem 1rem .2rem; font-size: 2rem; letter-spacing: -.04em }
+    p { margin: 0 1rem; color: var(--muted); font-size: 1.06rem }
+    section { margin: 1.75rem 6% 0; border-top: 1px solid var(--line); padding-top: 1.45rem }
+    h2 { font-size: .72rem; text-transform: uppercase; letter-spacing: .17em; color: var(--muted); margin: 0 0 1rem }
+    ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; list-style: none; padding: 0; margin: 0 }
+    li {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      background: var(--chip);
+      border: 1px solid var(--line);
+      border-radius: 2rem;
+      padding: .6rem .85rem;
+      font-size: .875rem;
+      font-weight: 600;
+    }
+    li svg { width: 1.25rem; height: 1.25rem }
+    #copy {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      width: 88%;
+      margin: 1.5rem auto 0;
+      min-height: 46px;
+      border: 0;
+      border-radius: .9rem;
+      background: var(--near);
+      color: white;
+      font: 600 .95rem system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .dark #copy { background: #99e2d3; color: #102b30 }
+    #copy:hover { transform: none; filter: brightness(1.1) }
+    #manual-copy { width: 88%; margin: 1rem auto 0 }
+    #copy-instructions {
+      margin: 0 0 .5rem;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    #manual {
+      width: 100%;
+      padding: .65rem;
+      border: 1px solid var(--line);
+      border-radius: .65rem;
+      background: var(--chip);
+      color: var(--text);
+      font: inherit;
+    }
+    @media (max-height: 650px) {
+      body { padding: .75rem }
+      main { padding-bottom: 1.25rem }
+      .cover { height: 7.25rem }
+      .avatar { width: 6.25rem; margin-top: -3.125rem }
+      section { margin-top: 1.05rem; padding-top: .95rem }
+      h2 { margin-bottom: .65rem }
+      #copy { margin-top: .9rem }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <svg class="cover" viewBox="0 0 432 176" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="var(--sky)"/>
+          <stop offset="1" stop-color="var(--horizon)"/>
+        </linearGradient>
+      </defs>
+      <rect width="432" height="176" fill="url(#sky)"/>
+      <circle cx="108" cy="70" r="39" fill="var(--sun)" opacity=".22"/>
+      <circle cx="108" cy="70" r="29" fill="var(--sun)"/>
+      <path class="day" d="M180 48q6 -2 10 4q3 -6 10 -6 M210 34q4 -1 7 3q3 -5 7 -4 M226 62q5 -2 9 3q3 -5 8 -5" fill="none" stroke="#316867" stroke-width="2" stroke-linecap="round"/>
+      <path class="night" fill="white" d="M40 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z M260 42l2 6 6 2-6 2-2 6-2-6-6-2 6-2z M160 22h3v3h-3z M202 67h3v3h-3z M320 26h3v3h-3z"/>
+      <path fill="var(--far)" d="M0 78L46 60 119 111 162 84 229 117 310 61 373 103 432 70V176H0Z"/>
+      <path fill="var(--mid)" d="M0 91Q62 94 142 132T300 116Q380 62 432 86V176H0Z"/>
+      <path fill="var(--near)" d="M0 113Q51 107 151 158L260 176Q372 137 432 105V176H0Z"/>
+    </svg>
+    <button type="button" aria-label="Dark mode" aria-pressed="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="day" d="M21 13A9 9 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z"/>
+        <g class="night">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+        </g>
+      </svg>
+    </button>
+    <svg class="avatar" viewBox="0 0 120 120" aria-hidden="true">
+      <path fill="#ed693b" d="M10 120Q13 89 60 88T110 120"/>
+      <path fill="#bd4529" d="M39 91Q60 119 81 91Z"/>
+      <path fill="#db8860" d="M48 76V94Q60 106 72 94V76"/>
+      <path fill="#242936" d="M29 57Q12 28 37 21Q39 8 56 14Q74 2 83 21Q102 25 90 57Z"/>
+      <g fill="#f7b182">
+        <circle cx="31" cy="60" r="8"/><circle cx="89" cy="60" r="8"/>
+        <path d="M32 48Q42 45 43 33Q58 45 77 33Q78 43 88 48V61A28 28 0 0 1 32 61Z"/>
+      </g>
+      <g fill="none" stroke="#262833" stroke-width="2.6" stroke-linecap="round">
+        <circle cx="46" cy="56" r="11"/><circle cx="74" cy="56" r="11"/>
+        <path d="M57 55Q60 53 63 55M46 55v3m28-3v3M54 74q6 6 12 0"/>
+      </g>
+    </svg>
+    <h1>Nishant Agarwal</h1>
+    <p>Web3 Blockchain Developer Intern</p>
+    <section>
+      <h2>Technical skills</h2>
+      <ul>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 1h8l5 10H3zm-5 12h18l-5 10H8Z"/><path fill="var(--chip)" opacity=".6" d="M8 1l5 10h-2l5-10zm0 22 5-10h-2l5 10Z"/></svg>
+          Solidity
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><text x="6.5" y="17" font-family="serif" font-size="15" font-weight="bold" fill="currentColor">R</text></svg>
+          Rust
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f0b320" d="M2 17a10 10 0 0 1 20 0v2H2Z"/><path fill="#ffda49" d="M9 4h6v10H9zM0 17h24v3H0z"/></svg>
+          Hardhat
+        </li>
+      </ul>
+    </section>
+    <button type="button" id="copy">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="8" y="8" width="13" height="13" rx="3"/>
+        <path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/>
+      </svg>
+      <span aria-live="polite">Copy profile</span>
+    </button>
+    <div id="manual-copy" hidden>
+      <p id="copy-instructions">Automatic copying is unavailable. Use your device's Copy command to copy the selected text.</p>
+      <textarea id="manual" aria-label="Profile text" aria-describedby="copy-instructions" rows="4" readonly></textarea>
+    </div>
+  </main>
+  <script>
+    const toggle = document.querySelector('button[aria-pressed]');
+    function setTheme(dark) {
+      document.documentElement.classList.toggle('dark', dark);
+      toggle.setAttribute('aria-pressed', String(dark));
+      toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    }
+
+    let saved;
+    try { saved = localStorage.getItem('profile-theme'); } catch {}
+    setTheme(saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+
+    toggle.addEventListener('click', () => {
+      const dark = !document.documentElement.classList.contains('dark');
+      setTheme(dark);
+      // Local files can have storage disabled by the browser.
+      try { localStorage.setItem('profile-theme', dark ? 'dark' : 'light'); } catch {}
+    });
+
+    const copyButton = document.getElementById('copy');
+    const label = copyButton.querySelector('span');
+    const manualCopy = document.getElementById('manual-copy');
+    const manual = document.getElementById('manual');
+    let resetLabel;
+    copyButton.addEventListener('click', async () => {
+      const name = document.querySelector('h1').textContent;
+      const role = document.querySelector('main > p').textContent;
+      const skills = Array.from(document.querySelectorAll('li'), item =>
+        item.lastChild.textContent.trim()
+      );
+      const profile = [name, role, skills.join(', ')].join('\n');
+      clearTimeout(resetLabel);
+      manualCopy.hidden = true;
+      try {
+        await navigator.clipboard.writeText(profile);
+        label.textContent = 'Profile copied!';
+        resetLabel = setTimeout(() => { label.textContent = 'Copy profile'; }, 2200);
+      } catch {
+        // Some browsers block clipboard access for local files.
+        label.textContent = 'Copy profile';
+        manual.value = profile;
+        manualCopy.hidden = false;
+        manual.focus();
+        manual.select();
+      }
+    });
+  </script>
+</body>
+</html>
